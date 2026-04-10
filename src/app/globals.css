@@ -13,6 +13,6 @@
   }
 
   body {
-    @apply min-h-screen overflow-x-hidden bg-slate-100 font-sans text-slate-900;
+    @apply min-h-screen overflow-x-hidden bg-transparent font-sans text-slate-900;
   }
 }
