@@ -1,31 +1,35 @@
 # Expense Tracker
 
-Next.js 14 (App Router) expense dashboard: totals, list, add, and delete. Mutations use **Server Actions**; the UI refreshes via `router.refresh()` without a full document reload.
+A small Next.js app to log spending in **Indian Rupees (₹)**, see totals and category mix, and review entries by month.
+
+## Features
+
+- **Dashboard (`/`)** — Running total, a **donut chart** of spend by category, a **“Today”** date strip, and a full list of expenses (category, amount, description, and **spent-on date**).
+- **Add expense** — Category, amount (₹), **date**, and description. Submits via **Server Actions**; the total, chart, and list refresh without a full page reload.
+- **Delete** — Remove an entry; totals and charts update after the action completes.
+- **Menu (top right)** — Opens links to **Profile** (`/profile`) and **Monthly expense** (`/monthly`).
+- **Monthly expense** — Pick a month (Prev / Next) and see only expenses whose **spent-on** date falls in that month, plus the month total.
+- **Validation** — Required fields; amount must be a finite number **greater than zero**.
+- **Loading feedback** — Submit and delete show in-progress states while requests run.
 
 ## Stack
 
-- Next.js 14 App Router (no `pages/`)
-- Tailwind CSS
-- JSON file persistence (local `data/expenses.json`; on Vercel, `/tmp` — see below)
+- **Next.js 14** — **App Router** only (no `pages/`).
+- **React 18** — Client forms use `useFormState` / `useFormStatus` where appropriate.
+- **Tailwind CSS** — Layout, cards, and responsive overflow-safe text.
+- **Recharts** — Donut (pie) chart for category breakdown.
+- **Data** — JSON file at `data/expenses.json` for local runs. On serverless hosts (e.g. Vercel), filesystem writes are often ephemeral; use a hosted database for durable production data.
 
-## Run locally
+## Scripts
 
 ```bash
-npm install
-npm run dev
+npm install          # install dependencies
+npm run dev          # dev server → http://localhost:3000
+npm run build        # production build
+npm start            # run production build
+npm run lint         # ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+## Troubleshooting
 
-## Deploy (Vercel)
-
-1. Push this repo to a **public** GitHub repository.
-2. In [Vercel](https://vercel.com/new), import the repo (framework preset: Next.js).
-3. Deploy and copy the production URL for your submission.
-
-**Persistence on serverless:** The app writes to `data/expenses.json` locally. On Vercel, writes go to `/tmp`, which is **ephemeral** (data can reset). For a durable production demo, plug in PostgreSQL, Vercel Postgres, MongoDB, or KV and replace `src/lib/expenses/repository.ts`.
-
-## Submission checklist
-
-1. Public GitHub repository URL  
-2. Live deployed URL (Vercel or similar)
+- If the dev server shows errors like **missing `./xxx.js` chunks**, stop the server, delete the `.next` folder, and run `npm run dev` again.

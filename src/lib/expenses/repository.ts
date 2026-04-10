@@ -25,19 +25,38 @@ export async function readExpenses(): Promise<Expense[]> {
   const raw = await fs.readFile(filePath, "utf8");
   const parsed = JSON.parse(raw) as unknown;
   if (!Array.isArray(parsed)) return [];
-  return parsed.filter(isExpense);
+  const out: Expense[] = [];
+  for (const item of parsed) {
+    const n = normalizeExpense(item);
+    if (n) out.push(n);
+  }
+  return out;
 }
 
-function isExpense(x: unknown): x is Expense {
-  if (x === null || typeof x !== "object") return false;
+function normalizeExpense(x: unknown): Expense | null {
+  if (x === null || typeof x !== "object") return null;
   const o = x as Record<string, unknown>;
-  return (
-    typeof o.id === "string" &&
-    typeof o.category === "string" &&
-    typeof o.amount === "number" &&
-    typeof o.description === "string" &&
-    typeof o.createdAt === "string"
-  );
+  if (
+    typeof o.id !== "string" ||
+    typeof o.category !== "string" ||
+    typeof o.amount !== "number" ||
+    typeof o.description !== "string" ||
+    typeof o.createdAt !== "string"
+  ) {
+    return null;
+  }
+  const spentOn =
+    typeof o.spentOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.spentOn)
+      ? o.spentOn
+      : o.createdAt.slice(0, 10);
+  return {
+    id: o.id,
+    category: o.category,
+    amount: o.amount,
+    description: o.description,
+    spentOn,
+    createdAt: o.createdAt,
+  };
 }
 
 export async function writeExpenses(expenses: Expense[]): Promise<void> {

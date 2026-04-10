@@ -1,4 +1,5 @@
-import { formatUsd } from "./currency";
+import { formatInr } from "./currency";
+import { CARD } from "@/lib/ui-classes";
 
 type Props = {
   total: number;
@@ -7,14 +8,20 @@ type Props = {
 export function TotalExpenses({ total }: Props) {
   return (
     <section
-      className="rounded-2xl border border-slate-200/80 bg-white/80 p-6 shadow-sm backdrop-blur dark:border-slate-700/80 dark:bg-slate-900/60"
+      className={`${CARD} flex h-full min-h-[200px] min-w-0 flex-col justify-center`}
       aria-labelledby="total-expenses-heading"
     >
-      <p id="total-expenses-heading" className="text-sm font-medium text-muted">
+      <p
+        id="total-expenses-heading"
+        className="break-words text-sm font-medium text-slate-500"
+      >
         Total expenses
       </p>
-      <p className="mt-1 text-3xl font-semibold tracking-tight text-ink">
-        {formatUsd(total)}
+      <p className="mt-2 min-w-0 max-w-full break-words text-4xl font-bold tabular-nums tracking-tight text-slate-900">
+        {formatInr(total)}
+      </p>
+      <p className="mt-3 break-words text-xs text-slate-500">
+        All time · Indian Rupees (₹)
       </p>
     </section>
   );

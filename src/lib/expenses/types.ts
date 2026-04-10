@@ -3,6 +3,8 @@ export type Expense = {
   category: string;
   amount: number;
   description: string;
+  /** ISO date `YYYY-MM-DD` when the expense occurred */
+  spentOn: string;
   createdAt: string;
 };
 

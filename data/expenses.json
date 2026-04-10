@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "c2b966ce-d201-45bc-8f28-d4ffb6ab8c69",
+    "category": "Grocery",
+    "amount": 500,
+    "description": "Vegetables",
+    "spentOn": "2026-04-10",
+    "createdAt": "2026-04-10T04:00:05.257Z"
+  },
+  {
+    "id": "2dde07e6-56cf-48cc-9999-0771f8543a9d",
+    "category": "water",
+    "amount": 20,
+    "description": "Water Bottle",
+    "spentOn": "2026-04-10",
+    "createdAt": "2026-04-10T03:57:21.479Z"
+  }
+]

@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Expense } from "@/lib/expenses/types";
 import { deleteExpense } from "@/lib/expenses/actions";
-import { formatUsd } from "./currency";
+import { formatInr, formatShortDate } from "./currency";
+import { CARD_LIST, CARD_MUTED } from "@/lib/ui-classes";
 
 type Props = {
   expenses: Expense[];
@@ -32,11 +33,8 @@ export function ExpenseList({ expenses }: Props) {
 
   if (expenses.length === 0) {
     return (
-      <section
-        className="rounded-2xl border border-dashed border-slate-300/90 bg-white/40 p-10 text-center dark:border-slate-600 dark:bg-slate-900/30"
-        aria-label="Expense list"
-      >
-        <p className="text-sm text-muted">
+      <section className={CARD_MUTED} aria-label="Expense list">
+        <p className="text-sm font-medium text-slate-600">
           No expenses yet. Add one using the form above.
         </p>
       </section>
@@ -44,34 +42,49 @@ export function ExpenseList({ expenses }: Props) {
   }
 
   return (
-    <section aria-label="Expense list">
-      <h2 className="mb-3 text-lg font-semibold text-ink">Your expenses</h2>
+    <section aria-label="Expense list" className="space-y-4">
+      <div className="flex min-w-0 flex-wrap items-end justify-between gap-4">
+        <h2 className="min-w-0 flex-1 break-words text-lg font-semibold text-slate-900">
+          Your expenses
+        </h2>
+        <span className="shrink-0 text-xs font-medium uppercase tracking-wide text-slate-400">
+          {expenses.length} item{expenses.length === 1 ? "" : "s"}
+        </span>
+      </div>
       {error ? (
-        <p className="mb-3 text-sm text-danger" role="alert">
+        <p
+          className="hyphens-auto break-words rounded-lg bg-red-50 px-3 py-2 text-sm leading-relaxed text-red-700 ring-1 ring-red-200/80 [overflow-wrap:anywhere]"
+          role="alert"
+        >
           {error}
         </p>
       ) : null}
-      <ul className="divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/80 shadow-sm dark:divide-slate-700 dark:border-slate-700/80 dark:bg-slate-900/60">
+      <ul className={`${CARD_LIST} divide-y divide-slate-100`}>
         {expenses.map((expense) => (
           <li
             key={expense.id}
-            className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-4 p-5 first:pt-5 last:pb-5 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div>
-              <p className="font-medium text-ink">
-                {expense.category}{" "}
-                <span className="text-muted">—</span>{" "}
-                <span className="tabular-nums text-ink">
-                  {formatUsd(expense.amount)}
+            <div className="min-w-0 flex-1">
+              <p className="break-words font-semibold text-slate-900">
+                <span className="text-slate-800">{expense.category}</span>
+                <span className="mx-2 font-normal text-slate-300">·</span>
+                <span className="tabular-nums text-indigo-700">
+                  {formatInr(expense.amount)}
                 </span>
               </p>
-              <p className="mt-0.5 text-sm text-muted">{expense.description}</p>
+              <p className="mt-1 hyphens-auto break-words text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere]">
+                {expense.description}
+              </p>
+              <p className="mt-2 inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                {formatShortDate(expense.spentOn)}
+              </p>
             </div>
             <button
               type="button"
               onClick={() => onDelete(expense.id)}
               disabled={pendingId !== null}
-              className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 px-3 text-sm font-medium text-danger transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:hover:bg-red-950/40"
+              className="inline-flex h-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white px-4 text-sm font-medium text-red-600 shadow-sm transition hover:border-red-200 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {pendingId === expense.id ? "Removing…" : "Delete"}
             </button>
